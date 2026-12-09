@@ -66,9 +66,12 @@ fetch "https://dl.winehq.org/wine/wine-gecko/$GECKO/wine-gecko-$GECKO-x86_64.tar
 [[ -d "$B/tools/MoltenVK" ]]   || tar -xf "$B/dl/moltenvk.tar" -C "$B/tools"
 [[ -d "$B/src/sdl2" ]]         || { tar -xzf "$B/dl/sdl2.tar.gz" -C "$B/src" && mv "$B/src/SDL2-$SDL2" "$B/src/sdl2"; }
 [[ -d "$B/src/gptk" ]]         || { mkdir -p "$B/src/gptk" && tar -xf "$B/dl/gptk.tar.xz" -C "$B/src/gptk"; }
-[[ -f "$WINE_SRC" ]] || { print -u2 -- "Wine source tarball not found: $WINE_SRC"; exit 1; }
-verify_sha256 "$WINE_SRC" "$WINE_SRC_SHA256"
-[[ -d "$B/src/sources" ]]      || tar -xzf "$WINE_SRC" -C "$B/src"
+# WINE_SRC is the user's own file: on a mismatch, stop and say so, but never delete it.
+if [[ ! -d "$B/src/sources" ]]; then
+  [[ -f "$WINE_SRC" ]] || { print -u2 -- "Wine source tarball not found: $WINE_SRC"; exit 1; }
+  verify_sha256 "$WINE_SRC" "$WINE_SRC_SHA256"
+  tar -xzf "$WINE_SRC" -C "$B/src"
+fi
 
 xattr -dr com.apple.quarantine "$B/tools" "$B/src/gptk" 2>/dev/null || true
 # Build tools run natively (arm64); only the libraries Wine links have to be x86_64.
