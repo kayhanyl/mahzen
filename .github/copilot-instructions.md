@@ -29,5 +29,5 @@ in `engine/` that build its own Wine engine from the CrossOver 26.3 sources.
 ## Limits
 
 - The app and engine only build on macOS with Xcode 16+ and Rosetta 2. In a Linux environment,
-  do not try to build them; check scripts with `zsh -n` and `shellcheck -s bash` where it applies,
-  and say in the PR what you could not verify.
+  do not try to build them; check scripts with `zsh -n` (not ShellCheck: it does not parse zsh glob qualifiers
+  such as `(N)`), and say in the PR what you could not verify.
