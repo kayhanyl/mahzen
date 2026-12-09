@@ -45,6 +45,10 @@ WINE_SRC=/path/to/crossover-sources-26.3.0.tar.gz ./fetch.sh
 ```
 
 `fetch.sh` uses `~/Downloads/crossover-sources-26.3.0.tar.gz` if `WINE_SRC` is not set.
+It verifies each downloaded or cached archive, as well as `WINE_SRC`, against SHA-256
+pins beside the version variables in `engine/fetch.sh`. When updating a dependency version,
+download the exact release asset, calculate its hash with `shasum -a 256 <file>`, and update
+the corresponding pin at the same time.
 
 `package.sh` installs three engines into `~/Library/Application Support/Mahzen/Engines`:
 `cx26.3-dxmt`, `cx26.3-d3dmetal` and `cx26.3-wined3d`. The variants are APFS clones of
